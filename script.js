@@ -77,9 +77,6 @@ $$('.slider').forEach(function(s){
     if(x===null){s.scrollLeft+=.6;var half=s.scrollWidth/2;if(s.scrollLeft>=half)s.scrollLeft-=half;}
     requestAnimationFrame(auto);
   });
-  s.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'){x=e.clientX;s.setPointerCapture(e.pointerId)}});
-  s.addEventListener('pointermove',function(e){if(x!==null){s.scrollLeft-=e.clientX-x;x=e.clientX}});
-  ['pointerup','pointercancel'].forEach(function(t){s.addEventListener(t,function(){x=null})});
 });
 
 // 잉크처럼 번지는 글자 + 거친 로고

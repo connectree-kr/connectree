@@ -250,3 +250,5 @@ a[href^="tel:"]{white-space:nowrap}
 .g-text{background:#ffffff!important;color:#111111!important}
 .g-logo{background:#ffffff!important}
 .g-logo img{filter:invert(1)}
+
+.slider{cursor:default;user-select:none;-webkit-user-select:none}
