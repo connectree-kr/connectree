@@ -112,6 +112,7 @@ function setType(t){
 }
 seg.forEach(function(b){b.addEventListener('click',function(){setType(b.dataset.type)})});
 $$('[data-intent]').forEach(function(a){a.addEventListener('click',function(){setType(a.dataset.intent)})});
+if(/[?&]type=creator\b/.test(location.search)) setType('creator');
 $('#inquiryForm').addEventListener('submit',function(e){
   e.preventDefault();
   var name=$('#fName').value.trim(),email=$('#fEmail').value.trim(),body=$('#fBody').value.trim(),msg=$('#formMsg');

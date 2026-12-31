@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>인플루언서 지도 | connectree</title>
+<meta name="description" content="지구본에서 나라와 지역을 눌러 connectree의 뷰티 크리에이터를 찾아보세요.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.css">
+<link rel="stylesheet" href="earth.css?v=6">
+</head>
+<body class="space">
+
+<canvas id="stars" aria-hidden="true"></canvas>
+<div id="map" role="region" aria-label="인플루언서 지도"></div>
+
+<button type="button" class="glass fold" aria-expanded="true" aria-controls="panel" aria-label="목록 접기"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="3.5" width="15" height="13" rx="2.5"/><path d="M7.5 3.5v13"/></svg></button>
+
+<div class="finder">
+  <label class="search"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg><input type="search" placeholder="지역·분야·크리에이터 찾기" aria-label="지역, 분야, 크리에이터 찾기" autocomplete="off"><button type="button" class="wipe" aria-label="검색어 지우기" hidden>✕</button></label>
+  <button type="button" class="round" data-menu="type" aria-haspopup="true" aria-expanded="false" aria-label="분야 고르기"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h12M6.5 10h7M9 14h2"/></svg></button>
+</div>
+
+<div class="chips">
+  <button type="button" class="chip" data-menu="channel" aria-haspopup="true" aria-expanded="false"><span>채널</span></button>
+  <button type="button" class="chip" data-menu="type" aria-haspopup="true" aria-expanded="false"><span>분야</span></button>
+  <button type="button" class="chip" data-menu="area" aria-haspopup="true" aria-expanded="false"><span>지역</span></button>
+  <button type="button" class="round reset" aria-label="지도 처음 화면으로"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M13 3h2a2 2 0 0 1 2 2v2M17 13v2a2 2 0 0 1-2 2h-2M7 17H5a2 2 0 0 1-2-2v-2"/><circle cx="10" cy="10" r="2.5"/></svg></button>
+</div>
+
+<aside id="panel">
+  <button type="button" class="grab" aria-label="목록 크기 바꾸기"></button>
+  <header>
+    <a class="logo" href="./" aria-label="connectree 홈"><img src="img/logo.png" alt="connectree"></a>
+    <h1>인플루언서 지도 <small>제품에 맞는 얼굴 찾기</small></h1>
+  </header>
+  <div class="tabs" role="group" aria-label="채널"></div>
+  <div class="list" aria-live="polite"></div>
+  <div class="join"><a href="./?type=creator#contact">인플루언서로 합류하기</a><a href="./#contact">브랜드 문의</a></div>
+</aside>
+
+<div class="tools">
+  <button type="button" class="glass reset">처음으로</button>
+  <div class="glass zoom"><button type="button" aria-label="확대">+</button><button type="button" aria-label="축소">−</button></div>
+</div>
+
+<nav class="dock" aria-label="주요 메뉴">
+  <a href="./">홈</a><a href="influencer.html" aria-current="page">인플루언서</a><a href="./#products">제품</a><a href="./#process">진행 방식</a><a href="./#faq">FAQ</a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.js"></script>
+<script src="influencers.js?v=2"></script>
+<script src="earth.js?v=9"></script>
+</body>
+</html>
