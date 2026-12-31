@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MEMBERS | connectree</title>
+<meta name="description" content="connectree와 함께하는 크리에이터를 만나 보세요.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
+<link rel="stylesheet" href="members.css?v=4">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="./" aria-label="connectree 홈"><img src="img/logo.png" alt="connectree"></a>
+  <nav aria-label="주요 메뉴"><a href="influencer.html">인플루언서 지도</a><a href="members.html" aria-current="page">MEMBERS</a><button type="button" id="account">로그인</button></nav>
+</header>
+<main>
+  <div class="hero"><div class="wrap">
+    <h1>MEMBERS</h1>
+    <form class="filter" role="search">
+      <input type="search" name="q" placeholder="번호, 이름, 분야로 찾기" aria-label="번호, 이름, 분야로 찾기" autocomplete="off">
+      <select name="channel" aria-label="채널"><option value="">채널</option><option>인스타그램</option><option>유튜브</option><option>틱톡</option></select>
+      <select name="type" aria-label="분야"><option value="">분야</option></select>
+    </form>
+  </div></div>
+  <div class="wrap"><p class="note" role="status"></p><ul class="cards"></ul></div>
+</main>
+<dialog id="login" aria-labelledby="login-title">
+  <form>
+    <button type="button" class="close" aria-label="닫기">✕</button>
+    <h2 id="login-title">로그인</h2>
+    <label>이메일<input type="email" name="email" autocomplete="email" required></label>
+    <label class="pw">비밀번호<input type="password" name="password" minlength="8" required></label>
+    <label class="agree"><input type="checkbox" name="agree"> 만 14세 이상이며, 로그인을 위해 이메일과 비밀번호를 탈퇴할 때까지 보관하는 것에 동의합니다. <a href="privacy.html" target="_blank">개인정보 처리방침</a></label>
+    <p class="msg" role="alert"></p>
+    <button class="go">로그인</button>
+    <p class="swap"><button type="button" data-mode="join">회원가입</button><button type="button" data-mode="reset">비밀번호 찾기</button><button type="button" data-mode="login">로그인으로</button></p>
+  </form>
+</dialog>
+<script src="members.js?v=3"></script>
+</body>
+</html>
