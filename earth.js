@@ -238,33 +238,35 @@
     map.getSource('veil').setData(a&&a.lv>1?{type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[[[b[0]-20,Math.max(-80,b[1]-20)],[b[2]+20,Math.max(-80,b[1]-20)],[b[2]+20,Math.min(80,b[3]+20)],[b[0]-20,Math.min(80,b[3]+20)],[b[0]-20,Math.max(-80,b[1]-20)]]].concat(holes)}}:{type:'FeatureCollection',features:[]});
   }
 
+  var over,fade;
   try{
     var style=await fetch('https://tiles.openfreemap.org/styles/liberty').then(function(r){if(!r.ok)throw Error(r.status);return r.json()});
-    var fade=function(v){return ['interpolate',['linear'],['zoom'],LAND-.6,v,LAND+.4,0]};
+    fade=function(v){return ['interpolate',['linear'],['zoom'],LAND-.6,v,LAND+.4,0]};
     style.light={anchor:'viewport',position:[1.5,0,180],intensity:.3};
     style.projection={type:'globe'};
     style.sky={'atmosphere-blend':['interpolate',['linear'],['zoom'],0,.5,LAND,.4,LAND+1.5,0]};
+    // 작은 사진 4장을 먼저 띄우고 선명한 사진(day)을 그 위에 덮음
+    style.sources.base={type:'raster',tileSize:256,minzoom:1,maxzoom:1,tiles:[GIBS+'BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg']};
     style.sources.day={type:'raster',tileSize:256,maxzoom:6,tiles:[GIBS+'BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg'],attribution:'위성 사진 NASA GIBS'};
-    // 2026-10-08에 찍힌 실제 구름 사진. 한국·일본이 맑은 날
-    style.sources.cloud={type:'raster',tileSize:256,maxzoom:6,tiles:[GIBS+'VIIRS_NOAA20_CorrectedReflectance_TrueColor/default/2026-10-08/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpeg']};
     style.sources.areas={type:'geojson',data:geo,attribution:'경계 통계청, Natural Earth'};
     style.sources.veil={type:'geojson',data:{type:'FeatureCollection',features:[]}};
     style.layers=style.layers.filter(function(l){return !/^poi_|building-3d|us-interstate|shield_us/.test(l.id)});
     style.layers.forEach(function(l){
       if(l.id==='background') l.paint['background-color']=['interpolate',['linear'],['zoom'],LAND-.6,'#1d3f73',LAND+.4,'#f8f4f0'];
       if(l.id==='water') l.paint['fill-color']='#9cc4ea';
-      if(l.id==='natural_earth') l.paint['raster-opacity']=['interpolate',['linear'],['zoom'],5,.75,7.5,0],l.maxzoom=7.5;
+      if(l.id==='natural_earth') l.paint['raster-opacity']=['interpolate',['linear'],['zoom'],5,.75,7.5,0],l.minzoom=LAND-.6,l.maxzoom=7.5;
       var t=l.layout&&l.layout['text-field'];
       if(t&&/name/.test(JSON.stringify(t))) l.layout['text-field']=['case',['==',['get','name:ko'],'조선민주주의인민공화국'],'북한',['coalesce',['get','name:ko'],['get','name']]];
       if(/^label_(state|city|town|village|other)/.test(l.id)) l.minzoom=Math.max(l.minzoom||0,LAND+.8);
     });
     var at=style.layers.findIndex(function(l){return l.type==='symbol'});
+    over=style.layers[at].id;
     style.layers.splice(at,0,
       {id:'veil',type:'fill',source:'veil',paint:{'fill-color':'#8d8388','fill-opacity':.3,'fill-antialias':false}},
       {id:'area-line',type:'line',source:'areas',filter:['==',['get','id'],''],paint:{'line-color':'#6b6b6b','line-width':1.1,'line-opacity':.8}},
       {id:'area-on',type:'line',source:'areas',filter:['==',['get','id'],''],layout:{'line-join':'round'},paint:{'line-color':'#111','line-width':2.4}},
-      {id:'day',type:'raster',source:'day',maxzoom:LAND+.4,paint:{'raster-opacity':fade(1),'raster-brightness-min':.04,'raster-saturation':.3,'raster-contrast':.08,'raster-fade-duration':200}},
-      {id:'cloud',type:'raster',source:'cloud',maxzoom:LAND+.4,paint:{'raster-opacity':fade(.16),'raster-brightness-min':.04,'raster-saturation':.3,'raster-contrast':.08,'raster-fade-duration':200}});
+      {id:'base',type:'raster',source:'base',maxzoom:LAND+.4,paint:{'raster-opacity':fade(1),'raster-brightness-min':.04,'raster-saturation':.3,'raster-contrast':.08,'raster-fade-duration':0}},
+      {id:'day',type:'raster',source:'day',maxzoom:LAND+.4,paint:{'raster-opacity':fade(1),'raster-brightness-min':.04,'raster-saturation':.3,'raster-contrast':.08,'raster-fade-duration':200}});
     map=new maplibregl.Map({container:'map',style:style,center:RC,zoom:home(),minZoom:.4,maxZoom:16,attributionControl:{compact:true},localIdeographFontFamily:'"Pretendard Variable",sans-serif',maxPitch:0,dragRotate:false});
     map.touchZoomRotate.disableRotation();map.setPadding(pad(0));
   }catch(err){
@@ -285,6 +287,11 @@
   z[0].addEventListener('click',function(e){map.zoomIn({},{originalEvent:e})});z[1].addEventListener('click',function(e){map.zoomOut({},{originalEvent:e})});
   var last=innerWidth;
   addEventListener('resize',function(){stars();sheet(step);if(innerWidth!==last){last=innerWidth;fly()}});
+  // 구름은 지구가 다 뜬 뒤에 얹음. 2026-10-08에 찍힌 실제 사진으로 한국·일본이 맑은 날
+  map.once('idle',function(){
+    map.addSource('cloud',{type:'raster',tileSize:256,maxzoom:6,tiles:[GIBS+'VIIRS_NOAA20_CorrectedReflectance_TrueColor/default/2026-10-08/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpeg']});
+    map.addLayer({id:'cloud',type:'raster',source:'cloud',maxzoom:LAND+.4,paint:{'raster-opacity':fade(.16),'raster-brightness-min':.04,'raster-saturation':.3,'raster-contrast':.08,'raster-fade-duration':200}},over);
+  });
   window.earthMap=map;
   dots();if(state.at) fly();
 })();
