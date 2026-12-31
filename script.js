@@ -71,11 +71,10 @@ addEventListener('resize',layout); layout();
 
 // 카테고리 줄: 마우스로 끌어 넘기기
 $$('.slider').forEach(function(s){
-  var x=null,hover=false;
-  s.addEventListener('pointerenter',function(){hover=true});
-  s.addEventListener('pointerleave',function(){hover=false});
+  var x=null;
+  s.innerHTML+=s.innerHTML;
   if(!calm) requestAnimationFrame(function auto(){
-    if(!hover&&x===null){s.scrollLeft+=.6;if(s.scrollLeft>=s.scrollWidth-s.clientWidth-1)s.scrollLeft=0;}
+    if(x===null){s.scrollLeft+=.6;var half=s.scrollWidth/2;if(s.scrollLeft>=half)s.scrollLeft-=half;}
     requestAnimationFrame(auto);
   });
   s.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'){x=e.clientX;s.setPointerCapture(e.pointerId)}});
