@@ -265,3 +265,5 @@ a[href^="tel:"]{white-space:nowrap}
 
 .card{background:#ffffff!important;color:#111111!important}
 .g-logo img{filter:none}
+
+.card .copy .mono{font-family:Dokdo,var(--sans);font-weight:400;font-size:42px;line-height:1.1;letter-spacing:-.02em;color:#1f5a41;transform:rotate(-3deg);transform-origin:left center}
